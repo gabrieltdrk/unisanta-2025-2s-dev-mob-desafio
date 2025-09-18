@@ -49,29 +49,24 @@ class CadastrarActivity : AppCompatActivity() {
                 val valor = edtValor.text.toString()
                 val link = edtLink.text.toString()
 
-                // Verificar se os campos estão preenchidos
                 if (nome.isEmpty() || valor.isEmpty() || link.isEmpty()) {
                     Toast.makeText(this, "Preencha todos os campos", Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
 
-                // Validar valor como numérico
                 val valorDouble = valor.toDoubleOrNull()
                 if (valorDouble == null || valorDouble <= 0) {
                     Toast.makeText(this, "Digite um valor válido", Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
 
-                // Criar o objeto do usuário
-                val usuario = Item(nome, valor, link)
+                val item = Item(nome, valor, link)
 
-                // Usando corrotinas para realizar o cadastro de forma assíncrona
                 CoroutineScope(Dispatchers.Main).launch {
                     val sucesso = withContext(Dispatchers.IO) {
-                        ItemDaoImpl.cadastrar(usuario)
+                        ItemDaoImpl.cadastrar(item)
                     }
 
-                    // Resultado do cadastro
                     if (sucesso) {
                         Toast.makeText(this@CadastrarActivity, "Cadastro realizado com sucesso!", Toast.LENGTH_SHORT).show()
                         modoCadastro = false
@@ -88,3 +83,4 @@ class CadastrarActivity : AppCompatActivity() {
         }
     }
 }
+//blablabla

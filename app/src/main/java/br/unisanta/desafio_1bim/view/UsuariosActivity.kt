@@ -1,36 +1,34 @@
-package br.unisanta.desafio_1bim.adapter
+package br.unisanta.desafio_1bim.view
 
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.content.Intent
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import br.unisanta.desafio_1bim.R
-import br.unisanta.desafio_1bim.model.Item
+import br.unisanta.desafio_1bim.adapter.ItemAdapter
+import br.unisanta.desafio_1bim.model.ItemDaoImpl
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 
-class ItemAdapter(private var items: List<Item>) : RecyclerView.Adapter<ItemAdapter.ItemViewHolder>() {
+class UsuariosActivity : AppCompatActivity() {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ItemViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_usuario, parent, false)
-        return ItemViewHolder(view)
-    }
+    private lateinit var recyclerView: RecyclerView
 
-    override fun onBindViewHolder(holder: ItemViewHolder, position: Int) {
-        val item = items[position]
-        holder.bind(item)
-    }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_usuarios)
 
-    override fun getItemCount(): Int = items.size
+        recyclerView = findViewById(R.id.recyclerViewUsuarios)
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        recyclerView.adapter = ItemAdapter(ItemDaoImpl.listarItems())
+        val fabVoltar: FloatingActionButton = findViewById(R.id.fabVoltar)
 
-    // Método para atualizar os itens no adapter
-    fun updateItems(newItems: List<Item>) {
-        items = newItems
-        notifyDataSetChanged() // Notifica que a lista foi alterada
-    }
-
-    class ItemViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        fun bind(item: Item) {
-            itemView.txv.text = item.nome
-            itemView.txvValor.text = item.valor
+        fabVoltar.setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+            finish()
         }
+
     }
+
 }

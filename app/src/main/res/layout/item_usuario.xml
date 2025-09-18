@@ -11,8 +11,7 @@
         <ImageView
             android:id="@+id/imgView"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:src="@drawable/ic_default_avatar" />
+            android:layout_height="200dp" />
 
         <TextView
             android:id="@+id/txvNome"
